@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rupa Fashion</title>
+<meta name="claude:search" content="Rupa Fashion দোকানের এক পাতার বাংলা ওয়েবসাইট। পণ্যের দাম ও ডেলিভারি চার্জ দেখে হোয়াটসঅ্যাপে অর্ডার করা যায়।">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fbf7f8;--card:#fff;--ink:#2b1622;--brand:#8c1c4b;--line:#d9a441;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#1d1118;--card:#2a1a23;--ink:#f6e9ef;--brand:#f08bb4;--on:#2b1622}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#1d1118;--card:#2a1a23;--ink:#f6e9ef;--brand:#f08bb4;--on:#2b1622}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Hind Siliguri',sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+header{text-align:center;padding:32px 16px 20px;border-bottom:6px double var(--line)}
+h1{color:var(--brand);font-size:2.4rem}
+main{max-width:900px;margin:auto;padding:20px 16px;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+article{background:var(--card);padding:12px;border:1px solid var(--line);border-radius:10px}
+.photo{aspect-ratio:4/5;display:grid;place-items:center;border:2px dashed var(--line);border-radius:6px;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+h2{font-size:1.3rem;margin-top:10px}
+.price{font-size:1.2rem;font-weight:700}
+a{display:block;margin-top:10px;padding:12px;text-align:center;text-decoration:none;background:var(--brand);color:var(--on);border-radius:6px;font-weight:600}
+footer{text-align:center;padding:20px 16px 32px;border-top:6px double var(--line)}
+:root{--bg:#fff;--brand:#d91c1c;--line:#e6e2e2}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161214;--brand:#ff6b6b;--line:#453a3e}}
+:root[data-theme="dark"]{--bg:#161214;--brand:#ff6b6b;--line:#453a3e}
+main{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px 10px}
+article{padding:0 0 8px;overflow:hidden}
+.photo{border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:center;font-size:.9rem}
+h2,.price{padding:0 8px}
+.price{color:var(--brand)}
+.row{display:flex;gap:6px;padding:0 8px}
+.row a{flex:1;padding:8px 2px}
+.row button{margin-top:10px;width:44px;border:1px solid var(--line);border-radius:6px;background:none;color:var(--ink);font-size:1.1rem;cursor:pointer}
+.row button[aria-pressed="true"]{border-color:var(--brand);background:var(--brand);color:var(--on)}
+#cart{position:sticky;bottom:env(safe-area-inset-bottom,0px);margin:0;border-radius:0}
+#cart[hidden]{display:none}
+</style>
+</head>
+<body>
+<header><h1>Rupa Fashion</h1><p>শাড়ি, ঘড়ি আর কাপ অর্ডার করুন হোয়াটসঅ্যাপে</p></header>
+<main>
+<!-- ছবি বসাতে "এখানে ছবি বসবে" লেখার জায়গায় দিন: <img src="ছবির-ফাইল.jpg" alt="শাড়ি"> -->
+<article><div class="photo">এখানে ছবি বসবে</div><h2>শাড়ি</h2><p class="price">৳১,৯৫০</p><a data-item="শাড়ি">অর্ডার করুন</a></article>
+<article><div class="photo">এখানে ছবি বসবে</div><h2>ঘড়ি</h2><p class="price">৳১,০০০</p><a data-item="ঘড়ি">অর্ডার করুন</a></article>
+<article><div class="photo">এখানে ছবি বসবে</div><h2>কাপ</h2><p class="price">৳৩০০</p><a data-item="কাপ">অর্ডার করুন</a></article>
+</main>
+<footer><h2>ডেলিভারি চার্জ</h2><p>ঢাকায় ৳৮০<br>ঢাকার বাইরে ৳১২০</p></footer>
+<a id="cart" hidden></a>
+<script>
+const NUMBER = "88012222222"; // সঠিক হোয়াটসঅ্যাপ নাম্বার এখানে বসান
+document.querySelectorAll("a[data-item]").forEach(a => {
+  a.href = "https://wa.me/" + NUMBER + "?text=" + encodeURIComponent("আসসালামু আলাইকুম, আমি " + a.dataset.item + " অর্ডার করতে চাই।");
+  a.target = "_blank";
+  a.rel = "noopener";
+});
+const picked = new Set(), cart = document.getElementById("cart");
+cart.target = "_blank";
+cart.rel = "noopener";
+document.querySelectorAll("a[data-item]").forEach(a => {
+  const row = document.createElement("div"), b = document.createElement("button"), item = a.dataset.item;
+  row.className = "row";
+  b.textContent = "🛒";
+  b.setAttribute("aria-label", item + " কার্টে রাখুন");
+  b.setAttribute("aria-pressed", "false");
+  a.before(row);
+  row.append(b, a);
+  b.onclick = () => {
+    picked.has(item) ? picked.delete(item) : picked.add(item);
+    b.setAttribute("aria-pressed", picked.has(item));
+    cart.hidden = !picked.size;
+    cart.textContent = "কার্টে " + picked.size.toLocaleString("bn-BD") + "টি পণ্য, অর্ডার পাঠান";
+    cart.href = "https://wa.me/" + NUMBER + "?text=" + encodeURIComponent("আসসালামু আলাইকুম, আমি অর্ডার করতে চাই: " + [...picked].join(", "));
+  };
+});
+</script>
+</body>
+</html>
